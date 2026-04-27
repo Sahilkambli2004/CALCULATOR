@@ -1,0 +1,251 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, #a855f7, transparent 32%),
+    radial-gradient(circle at bottom right, #06b6d4, transparent 35%),
+    linear-gradient(135deg, #120024, #1e1b4b, #0f172a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: white;
+}
+
+body.light {
+  background:
+    radial-gradient(circle at top left, #c084fc, transparent 35%),
+    radial-gradient(circle at bottom right, #67e8f9, transparent 35%),
+    linear-gradient(135deg, #f5f3ff, #e0f2fe);
+  color: #020617;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.calculator,
+.history-panel {
+  width: 430px;
+  background: rgba(24, 24, 45, 0.88);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 28px;
+  box-shadow: 0 25px 70px rgba(168, 85, 247, 0.35);
+}
+
+.calculator {
+  padding: 24px;
+}
+
+.history-panel {
+  padding: 22px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+body.light .calculator,
+body.light .history-panel {
+  background: rgba(255,255,255,0.78);
+  box-shadow: 0 25px 60px rgba(99,102,241,0.25);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h2 {
+  color: #c084fc;
+  font-size: 28px;
+}
+
+.header p {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+body.light .header p {
+  color: #475569;
+}
+
+.theme-btn {
+  width: 48px;
+  height: 44px;
+  border-radius: 14px;
+}
+
+.mode-row {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.mode-row button {
+  flex: 1;
+  height: 38px;
+  font-size: 13px;
+  border-radius: 12px;
+}
+
+.screen {
+  background: #111027;
+  padding: 15px;
+  border-radius: 22px;
+  margin-bottom: 20px;
+  min-height: 105px;
+  box-shadow: inset 0 0 20px rgba(192,132,252,0.25);
+}
+
+body.light .screen {
+  background: #f5f3ff;
+}
+
+#historyText {
+  text-align: right;
+  min-height: 25px;
+  font-size: 14px;
+  color: #a5b4fc;
+}
+
+#display {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #67e8f9;
+  font-size: 38px;
+  text-align: right;
+}
+
+body.light #display {
+  color: #4c1d95;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+}
+
+button {
+  height: 55px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #312e81, #1e1b4b);
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+
+button:active {
+  transform: scale(0.92);
+  box-shadow: 0 0 25px rgba(103, 232, 249, 0.9);
+}
+
+button:active::after {
+  animation: ripple 0.45s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(8);
+    opacity: 0;
+  }
+}
+
+body.light button {
+  background: linear-gradient(145deg, #ede9fe, #ddd6fe);
+  color: #1e1b4b;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background: #a855f7;
+  color: white;
+  box-shadow: 0 0 18px rgba(168,85,247,0.8);
+}
+
+.danger {
+  background: linear-gradient(145deg, #f43f5e, #9f1239);
+}
+
+.equal {
+  background: linear-gradient(145deg, #06b6d4, #0e7490);
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+.history-panel h3 {
+  color: #c084fc;
+  margin-bottom: 15px;
+}
+
+#historyList {
+  list-style: none;
+}
+
+#historyList li {
+  background: rgba(255,255,255,0.09);
+  padding: 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  word-break: break-all;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#historyList li:hover {
+  background: #a855f7;
+  color: white;
+}
+
+@media (max-width: 500px) {
+  .calculator,
+  .history-panel {
+    width: 100%;
+  }
+
+  button {
+    height: 50px;
+    font-size: 15px;
+  }
+
+  #display {
+    font-size: 32px;
+  }
+}
